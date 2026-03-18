@@ -1,0 +1,57 @@
+{
+  "entities": {
+    "orders": {
+      "title": "Order",
+      "description": "A customer order from The Grind Café",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Customer name"
+        },
+        "phone": {
+          "type": "string",
+          "description": "Customer phone number"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": { "type": "string" },
+              "price": { "type": "string" },
+              "quantity": { "type": "integer" },
+              "note": { "type": "string" }
+            }
+          },
+          "description": "List of ordered items"
+        },
+        "total": {
+          "type": "number",
+          "description": "Total order amount in Rands"
+        },
+        "note": {
+          "type": "string",
+          "description": "General order note"
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the order was placed"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "confirmed", "ready"],
+          "description": "Current status of the order"
+        }
+      },
+      "required": ["name", "phone", "items", "total", "status"]
+    }
+  },
+  "firestore": {
+    "/orders/{orderId}": {
+      "schema": "orders",
+      "description": "Collection of customer orders"
+    }
+  }
+}

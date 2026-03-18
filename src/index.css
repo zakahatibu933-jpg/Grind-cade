@@ -1,0 +1,101 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=JetBrains+Mono:wght@100;200;300;400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #FDFCF8;
+  --color-sage: #5A6B5D;
+  --color-espresso: #2D241E;
+  --color-gold: #C5A059;
+  --color-paper: #F5F2ED;
+  
+  --font-serif: "Cormorant Garamond", serif;
+  --font-mono: "JetBrains Mono", monospace;
+  
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-fade-in: fadeIn 1s ease-out forwards;
+  
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+  }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-cream text-espresso font-serif selection:bg-sage/30;
+    -webkit-font-smoothing: antialiased;
+    font-size: 17px;
+    line-height: 1.6;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif tracking-tight;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-espresso text-cream px-8 py-4 font-mono text-[12px] uppercase tracking-[0.2em] transition-all duration-500 hover:bg-sage hover:tracking-[0.3em] disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  
+  .btn-outline {
+    @apply border border-espresso/20 px-8 py-4 font-mono text-[12px] uppercase tracking-[0.2em] transition-all duration-500 hover:border-sage hover:text-sage hover:tracking-[0.3em];
+  }
+  
+  .label-caps {
+    @apply font-mono text-[11px] uppercase tracking-[0.2em];
+  }
+  
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Custom Image Filter for Warm/Artisanal Feel */
+img {
+  filter: sepia(0.1) saturate(1.1) brightness(0.95);
+  transition: filter 0.5s ease;
+}
+
+img:hover {
+  filter: sepia(0) saturate(1.2) brightness(1);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-cream;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-espresso/10 hover:bg-espresso/20 transition-colors;
+}
+
+/* Print Stylesheet */
+@media print {
+  nav, footer, .whatsapp-button, .order-drawer, .btn-primary, .btn-outline {
+    display: none !important;
+  }
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  .menu-section {
+    page-break-inside: avoid;
+  }
+  img {
+    display: none !important;
+  }
+}
